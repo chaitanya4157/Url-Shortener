@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Shortener</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 4rem auto; padding: 0 1rem; }
+    input, button { padding: .6rem; font-size: 1rem; }
+    input { width: 70%; }
+    #result { margin-top: 1rem; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>URL Shortener</h1>
+  <input id="url" type="text" placeholder="https://example.com/very/long/link">
+  <button onclick="shorten()">Shorten</button>
+  <div id="result"></div>
+
+  <script>
+    async function shorten() {
+      const url = document.getElementById("url").value;
+      const out = document.getElementById("result");
+      const res = await fetch("/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+      const data = await res.json();
+      out.innerHTML = res.ok
+        ? `Short link: <a href="${data.short_url}" target="_blank">${data.short_url}</a>`
+        : `<span class="error">${data.error}</span>`;
+    }
+  </script>
+</body>
+</html>
