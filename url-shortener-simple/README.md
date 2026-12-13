@@ -26,6 +26,9 @@ Requirements
 
 ## Project Structure
 
+## Project Structure
+
+<pre>
 Url-Shortener/
 ├── run.bat                             # Windows: compile and start the app
 ├── run-tests.bat                       # Windows: compile and run the tests
@@ -45,7 +48,7 @@ Url-Shortener/
     └── test/java/com/urlshortener/
         ├── TestRunner.java             # Unit tests
         └── repository/                 # In-memory repository for tests
-```
+</pre>
 
         
 # Design (OOP, layered)
