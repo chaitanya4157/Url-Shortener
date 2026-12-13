@@ -18,13 +18,6 @@ Java 17+, built-in com.sun.net.httpserver, file-based storage
 Requirements
 - JDK 17 or newer (the full JDK, not only the runtime)
 - Check with javac -version. If it prints a version, you are ready.
-## Project Structure
-
-
-## Project Structure
-
-
-## Project Structure
 
 ## Project Structure
 
